@@ -86,7 +86,8 @@ DATABASES = {
         "NAME": "article_db",
         "USER": "article_user",
         "PASSWORD": "1111",
-        "HOST": "127.0.0.1",
+#        'HOST': 'host.docker.internal',
+        "HOST":"db",
         "PORT": "5432",
     }
 }

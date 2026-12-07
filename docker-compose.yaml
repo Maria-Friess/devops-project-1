@@ -1,0 +1,35 @@
+services:
+
+  django-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    container_name: articles-api-app
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/article_db
+    volumes:
+      - .:/app
+    depends_on:
+      db: 
+        condition: service_healthy
+    restart: on-failure
+
+  db:
+    image: postgres:17
+    container_name: articles-api-db
+    environment:
+      POSTGRES_USER: article_user
+      POSTGRES_PASSWORD: 1111
+      POSTGRES_DB: article_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U article_user -d article_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
